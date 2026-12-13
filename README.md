@@ -38,6 +38,10 @@ Every other Hermes variable is passed straight through from Railway. See the [up
 
 Change the `HERMES_IMAGE_VERSION` build argument in the Dockerfile (pinned to the newest upstream release that passed `test/contract.sh`) and redeploy. Do not run `hermes update` inside the container: the image is immutable, so the change disappears on the next deploy while your persisted config stays ahead of the code.
 
+### Moving an existing deployment from 0.23.x to 1.x
+
+Hermes 1.0 changed a lot (new default workspace layout, plugins moved out of core, slash command renames), but an existing `/opt/data` volume carries over. Verified: a volume last written by 0.23.4 booted on 1.0.3, kept its cron jobs and settings, and was migrated from config schema 54 to 58 on start, with the old `config.yaml` and `.env` copied to `/opt/data/backups/config/`. Two things to know: the old `X-Webhook-Signature` header is now rejected (senders must use `X-Webhook-Signature-V2` plus `X-Webhook-Timestamp`), and the first boot installs default plugins in the background.
+
 ## Persistence
 
 A single volume is mounted at `/opt/data`, which is the image's own `HERMES_HOME`. It holds `config.yaml`, credentials, sessions, `state.db`, memories, skills and pairing state, and survives redeploys.
