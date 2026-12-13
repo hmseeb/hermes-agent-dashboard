@@ -79,7 +79,7 @@ CONFIG = {
     "buckets": {},
     "services": {
         SERVICE: {
-            "icon": None,
+            "icon": "https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.3/apps/docs/public/img/apple-touch-icon.png",
             "name": "hermes",
             "deploy": {
                 "startCommand": None,

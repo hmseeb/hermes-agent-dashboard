@@ -18,7 +18,9 @@ BASE_TEMPLATE = "4817ec8c-5b12-4b0f-a2d6-7daa2cb9a6d9"
 BASE_SERVICE = "396beb23-8458-4ad3-ae43-e09dc5d426c6"
 WORKSPACE = "fc4796db-2c6c-4354-a564-d4a1d900af53"
 CATEGORY = "Automation"
-ICON = "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/website/static/img/apple-touch-icon.png"
+# Pinned to a release tag: upstream moved website/ to apps/docs/ on 2026-12-09 and the
+# main-branch URL 404ed, blanking the listing and service icons.
+ICON = "https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.3/apps/docs/public/img/apple-touch-icon.png"
 README = (pathlib.Path(__file__).parent / "TEMPLATE_OVERVIEW.md").read_text()
 
 # name -> 75-char description. The name is what search ranks on for closeness;
