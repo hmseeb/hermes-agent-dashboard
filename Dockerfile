@@ -3,7 +3,7 @@
 #
 # Pin a release tag rather than `latest` so a redeploy cannot silently jump
 # versions. Override with the HERMES_IMAGE_VERSION build arg / Railway variable.
-ARG HERMES_IMAGE_VERSION=v1.0.8
+ARG HERMES_IMAGE_VERSION=v1.1.0
 FROM nousresearch/hermes-agent:${HERMES_IMAGE_VERSION}
 
 # The image already supervises the dashboard as an s6 service
