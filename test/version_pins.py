@@ -4,6 +4,7 @@ Dockerfiles actually pin. The upstream-bump workflow moves only the Dockerfile
 ARGs, so any other hard-coded version silently goes stale (it did: the listing
 readme still said v2026.9.14 four releases later).
 """
+import json
 import pathlib
 import re
 import sys
@@ -17,11 +18,21 @@ if len(set(pins.values())) != 1:
 pin = pins["Dockerfile"]
 
 version_re = re.compile(r"\bv(?:\d{1,3}\.\d+\.\d+|20\d\d\.\d+\.\d+)\b")
-for f in ("README.md", "TEMPLATE_OVERVIEW.md", "template.json"):
+for f in ("README.md", "TEMPLATE_OVERVIEW.md"):
     for n, line in enumerate((root / f).read_text().splitlines(), 1):
         for v in version_re.findall(line):
             if v != pin:
                 problems.append(f"{f}:{n} names {v}, Dockerfile pins {pin}")
+
+tj = json.loads((root / "template.json").read_text())
+if tj["upstream"]["version"] != pin:
+    problems.append(f"template.json upstream.version {tj['upstream']['version']}, Dockerfile pins {pin}")
+if tj["upstream"]["image"] != f"nousresearch/hermes-agent:{pin}":
+    problems.append(f"template.json upstream.image {tj['upstream']['image']}, Dockerfile pins {pin}")
+# Regression: a version bump must not rewrite historical verification notes
+# (b6d7b04's Dockerfile pinned v0.23.4).
+if "FROM nousresearch/hermes-agent:v0.23.4" not in tj["verification"]["v0_23_4"][0]:
+    problems.append("template.json verification note lost its historical v0.23.4 pin")
 
 for p in problems:
     print("FAIL", p)
